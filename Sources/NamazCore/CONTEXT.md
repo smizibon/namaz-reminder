@@ -7,4 +7,13 @@ Offline core logic:
 - Persisted settings model + normalization
 - Settings store (local JSON) with safe fallback directory resolution
 
+Key files:
+- `Defaults.swift`: locked defaults (Dhaka/MWL/Hanafi/Standard/snooze options)
+- `AppSettings.swift`: settings schema + defaults + normalization/migration
+- `SettingsStore.swift`: resolves settings.json path and persists it
+- `CityStore.swift`: loads `Resources/bd_cities.json` and supports search
+- `PrayerTimesEngine.swift`: calculates prayer times for a city/date/config
+- `SchedulePlanner.swift`: builds daily reminder events (primary/escalations)
+- `Models.swift`: `Prayer`, `City`, `ReminderEvent`
+
 No macOS frameworks should be required by this module.

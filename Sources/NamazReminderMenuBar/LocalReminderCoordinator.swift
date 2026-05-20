@@ -3,7 +3,7 @@ import Foundation
 import NamazCore
 
 @MainActor
-final class LocalReminderCoordinator {
+final class LocalReminderCoordinator: ObservableObject {
     static let shared = LocalReminderCoordinator()
 
     private let settingsStore = SettingsStore()
@@ -11,6 +11,10 @@ final class LocalReminderCoordinator {
 
     private var timers: [String: DispatchSourceTimer] = [:]
     private var prayed: Set<String> = []
+    private var adhanPlayed: Set<String> = []
+    private var reminderCounts: [String: Int] = [:]
+
+    @Published private(set) var todayProgress: [Prayer: PrayerProgress] = [:]
 
     func start() {
         observeSleepWake()
@@ -46,6 +50,8 @@ final class LocalReminderCoordinator {
                 scheduleTimer(event: event, settings: settings)
             }
         }
+
+        refreshPublishedProgress()
     }
 
     func stopAdhan() {
@@ -82,9 +88,10 @@ final class LocalReminderCoordinator {
 
     func markPrayed(prayer: Prayer) {
         stopAdhan()
-        prayed.insert(prayedKey(prayer: prayer, date: Date()))
+        prayed.insert(progressKey(prayer: prayer, date: Date()))
         cancelTimers(for: prayer)
         PrayerAlertWindowController.shared.hide()
+        refreshPublishedProgress()
     }
 
     private func scheduleTimer(event: ReminderEvent, settings: AppSettings) {
@@ -106,14 +113,18 @@ final class LocalReminderCoordinator {
             return
         }
 
-        if prayed.contains(prayedKey(prayer: event.prayer, date: now)) {
+        if prayed.contains(progressKey(prayer: event.prayer, date: now)) {
             return
         }
+
+        let key = progressKey(prayer: event.prayer, date: now)
+        reminderCounts[key, default: 0] += 1
 
         var audioStatus: String?
         if settings.audio.adhanEnabled && (event.kind == .primary || event.kind == .snooze) {
             do {
                 try AdhanAudioPlayer.shared.playAdhan()
+                adhanPlayed.insert(key)
                 audioStatus = "Adhan: playing"
             } catch {
                 audioStatus = "Adhan error: \(error)"
@@ -133,6 +144,8 @@ final class LocalReminderCoordinator {
             onSnooze: { [weak self] m in self?.snooze(minutes: m, prayer: event.prayer) },
             onPrayed: { [weak self] in self?.markPrayed(prayer: event.prayer) }
         )
+
+        refreshPublishedProgress()
     }
 
     private func cancelAllTimers() {
@@ -170,7 +183,7 @@ final class LocalReminderCoordinator {
         }
     }
 
-    private func prayedKey(prayer: Prayer, date: Date) -> String {
+    private func progressKey(prayer: Prayer, date: Date) -> String {
         let dc = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
         let y = dc.year ?? 0
         let m = dc.month ?? 0
@@ -181,4 +194,24 @@ final class LocalReminderCoordinator {
     private func snoozeId(prayer: Prayer, suffix: String) -> String {
         "snooze.\(prayer.rawValue).\(suffix).\(Int(Date().timeIntervalSince1970))"
     }
+
+    private func refreshPublishedProgress() {
+        let now = Date()
+        var next: [Prayer: PrayerProgress] = [:]
+        for p in Prayer.allCases {
+            let key = progressKey(prayer: p, date: now)
+            next[p] = PrayerProgress(
+                prayed: prayed.contains(key),
+                adhanPlayed: adhanPlayed.contains(key),
+                reminderCount: reminderCounts[key, default: 0]
+            )
+        }
+        todayProgress = next
+    }
+}
+
+struct PrayerProgress: Hashable, Sendable {
+    var prayed: Bool
+    var adhanPlayed: Bool
+    var reminderCount: Int
 }

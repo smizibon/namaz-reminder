@@ -8,6 +8,9 @@ Purpose:
 
 Used to validate calculation/scheduling without needing the macOS UI running.
 
+Key files:
+- `main.swift`: CLI entry point + argument parsing
+
 Useful flags:
 - `--print-settings-path`: prints the resolved settings.json path
 - `--reset-settings`: resets settings.json back to defaults

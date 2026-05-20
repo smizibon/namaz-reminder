@@ -4,6 +4,8 @@ import NamazCore
 @MainActor
 final class AppViewModel: ObservableObject {
     @Published private(set) var snapshotText: String = "Loading…"
+    @Published private(set) var cityLine: String = ""
+    @Published private(set) var prayerTimeText: [Prayer: String] = [:]
     @Published private(set) var settings: AppSettings
     @Published var lastAudioError: String?
 
@@ -63,18 +65,27 @@ final class AppViewModel: ObservableObject {
             )
 
             let formatter = DateFormatter()
-            formatter.timeStyle = .short
-            formatter.dateStyle = .none
+            formatter.dateFormat = "h:mm a"
+            formatter.locale = Locale(identifier: "en_US_POSIX")
             formatter.timeZone = tz
 
-            let fajr = prayers.times[.fajr].map(formatter.string) ?? "-"
-            let dhuhr = prayers.times[.dhuhr].map(formatter.string) ?? "-"
-            let asr = prayers.times[.asr].map(formatter.string) ?? "-"
-            let maghrib = prayers.times[.maghrib].map(formatter.string) ?? "-"
-            let isha = prayers.times[.isha].map(formatter.string) ?? "-"
+            let timeText: [Prayer: String] = Dictionary(
+                uniqueKeysWithValues: Prayer.allCases.map { p in
+                    (p, prayers.times[p].map(formatter.string) ?? "-")
+                }
+            )
+
+            cityLine = "\(city.name) (\(tz.identifier))"
+            prayerTimeText = timeText
+
+            let fajr = timeText[.fajr] ?? "-"
+            let dhuhr = timeText[.dhuhr] ?? "-"
+            let asr = timeText[.asr] ?? "-"
+            let maghrib = timeText[.maghrib] ?? "-"
+            let isha = timeText[.isha] ?? "-"
 
             snapshotText = [
-                "\(city.name) (\(tz.identifier))",
+                cityLine,
                 "Fajr    \(fajr)",
                 "Dhuhr   \(dhuhr)",
                 "Asr     \(asr)",
@@ -83,6 +94,8 @@ final class AppViewModel: ObservableObject {
             ].joined(separator: "\n")
         } catch {
             snapshotText = "Error: \(error)"
+            cityLine = ""
+            prayerTimeText = [:]
         }
     }
 

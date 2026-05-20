@@ -5,7 +5,8 @@ import SwiftUI
 @main
 struct NamazReminderMenuBarApp: App {
     @StateObject private var viewModel = AppViewModel()
-    private let buildLabel = "ui-v2"
+    @StateObject private var reminderCoordinator = LocalReminderCoordinator.shared
+    private let buildLabel = "zibon-v2"
 
     init() {
         Task { @MainActor in
@@ -16,8 +17,16 @@ struct NamazReminderMenuBarApp: App {
     var body: some Scene {
         MenuBarExtra("Namaz", systemImage: "moon.stars") {
             VStack(alignment: .leading, spacing: 8) {
-                Text(viewModel.snapshotText)
-                    .font(.system(.body, design: .monospaced))
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(Prayer.allCases, id: \.self) { prayer in
+                        PrayerStatusRow(
+                            prayer: prayer,
+                            timeText: viewModel.prayerTimeText[prayer] ?? "-",
+                            progress: reminderCoordinator.todayProgress[prayer] ?? PrayerProgress(prayed: false, adhanPlayed: false, reminderCount: 0)
+                        )
+                        .font(.system(.body, design: .monospaced))
+                    }
+                }
                 Divider()
                 HStack {
                     Button("Play adhan") {
@@ -42,11 +51,9 @@ struct NamazReminderMenuBarApp: App {
                 Button("Quit") {
                     NSApplication.shared.terminate(nil)
                 }
-                Text(buildLabel)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
             .padding(12)
+            .frame(minWidth: 260, alignment: .leading)
         }
     }
 }

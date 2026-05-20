@@ -5,14 +5,50 @@ struct SettingsView: View {
     @ObservedObject var viewModel: AppViewModel
 
     @State private var cityQuery: String = ""
+    @State private var testPrayer: Prayer = .fajr
     private let cityStore = try? CityStore()
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("ui-v2")
+                Text("zibon-v2")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+
+                GroupBox("Testing") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Picker("Prayer", selection: $testPrayer) {
+                            ForEach(Prayer.allCases, id: \.self) { p in
+                                Text(p.rawValue.capitalized).tag(p)
+                            }
+                        }
+
+                        HStack {
+                            Button("Test popup now") {
+                                LocalReminderCoordinator.shared.testPopup(after: 0, prayer: testPrayer)
+                            }
+                            Button("Test popup in 10s") {
+                                LocalReminderCoordinator.shared.testPopup(after: 10, prayer: testPrayer)
+                            }
+                        }
+
+                        HStack {
+                            Button("Play adhan") {
+                                viewModel.playAdhan()
+                            }
+                            Button("Stop adhan") {
+                                viewModel.stopAdhan()
+                            }
+                        }
+
+                        HStack {
+                            Button("Mark prayed") {
+                                LocalReminderCoordinator.shared.markPrayed(prayer: testPrayer)
+                            }
+                        }
+                    }
+                    .padding(.top, 4)
+                }
                 GroupBox("Location") {
                     VStack(alignment: .leading, spacing: 10) {
                         TextField("Search city", text: $cityQuery)

@@ -20,10 +20,22 @@ Personal-use, privacy-first Namaz (Salah) reminder project for macOS. Everything
 - Reminders (current approach):
   - In-app timers schedule popups (Stop/Snooze/Prayed) and optional adhan playback
   - System notifications are not used yet in this SPM executable setup
+- Menu bar display:
+  - Shows 5 compact lines (one per prayer) with status markers for adhan/reminders/prayed
 
 ## How the alarm works
 
 At each prayer time, the app triggers an in-app popup immediately. If **Enable adhan sound** is ON, adhan starts playing at the same moment the popup appears. The popup message tells you what to do (for example: “Go and do prayer of Asr”), and you can either **Stop adhan** (stops sound right away), **Snooze** (10m / 20m / 30m, which re-triggers the same popup + optional adhan after the selected delay), or mark **Prayed** (dismisses the popup and stops any further reminders for that prayer). If your Mac is asleep when the trigger time happens, the app will not play adhan during sleep; once you wake the Mac, the schedule is rebuilt for the next upcoming prayer. If the Mac is only locked / on screensaver, the popup + adhan can still trigger.
+
+## Menu legend (5 lines)
+
+Each prayer line is rendered as:
+
+`A· R00 │ Fajr    │  3:50 AM │ P·`
+
+- `A✓` / `A·`: adhan sound started for that prayer today, or not yet
+- `R00`: how many reminder triggers fired for that prayer today (primary/escalations/snoozes)
+- `P✓` / `P·`: prayed marked for that prayer today, or not yet
 
 ## Requirements
 
@@ -68,7 +80,7 @@ To quit: click the menu bar item → **Quit**.
 
 ### Popup + snooze verification
 
-- In the menu bar popover, click **Test popup in 10s**
+- In the menu bar popover, click **Test popup in 10s**, or open **Settings → Testing**
 - If **Enable adhan sound** is ON in Settings, adhan will play at popup time
 - The popup includes:
   - Stop adhan
@@ -103,6 +115,20 @@ swift build --disable-sandbox -c release
 mkdir -p dist
 cp .build/release/NamazReminderCLI dist/
 cp .build/release/NamazReminderMenuBar dist/
+```
+
+3) Copy resources so `dist/` runs standalone:
+
+```bash
+mkdir -p dist/Resources/Audio
+cp Resources/Audio/adhan.mp3 dist/Resources/Audio/
+cp Resources/Audio/ATTRIBUTION.md dist/Resources/Audio/
+```
+
+4) Run:
+
+```bash
+./dist/NamazReminderMenuBar
 ```
 
 ## Audio (Adhan)
