@@ -1,0 +1,130 @@
+# Namaz Reminder (macOS, local-only)
+
+Personal-use, privacy-first Namaz (Salah) reminder project for macOS. Everything runs locally: no accounts, no backend, no tracking.
+
+## What exists right now
+
+- Offline prayer time calculation for **Dhaka, Bangladesh** (manual fixed city)
+- Defaults:
+  - City: Dhaka (`Asia/Dhaka`)
+  - Calculation method: Muslim World League
+  - Madhab: Hanafi
+  - Reminder style: Standard (primary + escalations at +10m, +20m, +35m)
+  - Snooze options: 10m / 20m / 30m
+- Adhan audio downloaded to `Resources/Audio/adhan.mp3` (playable now via UI)
+- Two runnable executables:
+  - `NamazReminderCLI` (prints today’s prayer times + a schedule preview)
+  - `NamazReminderMenuBar` (minimal menu bar app showing today’s prayer times)
+- Settings:
+  - Stored locally in `settings.json` (prefers Application Support; falls back to `.namaz-reminder/settings.json` in repo)
+- Reminders (current approach):
+  - In-app timers schedule popups (Stop/Snooze/Prayed) and optional adhan playback
+  - System notifications are not used yet in this SPM executable setup
+
+## Requirements
+
+- macOS 13+ (MenuBarExtra is used for the menu bar app)
+- Swift toolchain available (`swift --version` should work)
+
+## How to run
+
+From the repo root:
+
+## Updating / rebuilding
+
+When new changes arrive (e.g., you pulled updates), you do not need to manually clean anything. Just run again and SwiftPM will rebuild what changed.
+
+```bash
+swift run --disable-sandbox NamazReminderMenuBar
+```
+
+If you prefer an explicit build step:
+
+```bash
+swift build --disable-sandbox -c debug
+```
+
+### 1) CLI (quick verification)
+
+```bash
+swift run --disable-sandbox NamazReminderCLI
+```
+
+This prints today’s prayer times for Dhaka and a preview of “Standard” reminder times.
+
+### 2) Menu bar app
+
+```bash
+swift run --disable-sandbox NamazReminderMenuBar
+```
+
+You should see a menu bar item named **Namaz**. Click it to view today’s prayer times.
+
+To quit: click the menu bar item → **Quit**.
+
+### Popup + snooze verification
+
+- In the menu bar popover, click **Test popup in 10s**
+- If **Enable adhan sound** is ON in Settings, adhan will play at popup time
+- The popup includes:
+  - Stop adhan
+  - Snooze 10m / 20m / 30m
+  - Prayed
+
+## Where the executables are
+
+SwiftPM outputs compiled binaries under:
+
+- `.build/debug/` for debug builds
+- `.build/release/` for release builds
+
+Examples:
+
+- `.build/debug/NamazReminderCLI`
+- `.build/debug/NamazReminderMenuBar`
+
+## Optional: a dedicated `dist/` folder for binaries
+
+If you want a stable folder to grab the executables from, you can build release binaries and copy them into `dist/`.
+
+1) Build release:
+
+```bash
+swift build --disable-sandbox -c release
+```
+
+2) Copy the binaries into `dist/`:
+
+```bash
+mkdir -p dist
+cp .build/release/NamazReminderCLI dist/
+cp .build/release/NamazReminderMenuBar dist/
+```
+
+## Audio (Adhan)
+
+- Folder: `Resources/Audio/`
+- Current file: `Resources/Audio/adhan.mp3`
+- Attribution/license: `Resources/Audio/ATTRIBUTION.md`
+
+Note: The audio file is used for local playback now. When running from `dist/`, the player looks for `Resources/Audio/adhan.mp3` relative to the repo, or you can override with `NAMAZ_REMINDER_ADHAN_PATH=/full/path/to/adhan.mp3`.
+
+## Project structure
+
+- `Package.swift`: Swift Package Manager manifest (includes `batoulapps/adhan-swift`)
+- `Sources/NamazCore`: core logic (city list, prayer times, schedule planning)
+- `Sources/NamazReminderCLI`: CLI tool
+- `Sources/NamazReminderMenuBar`: menu bar app shell
+- `Sources/**/CONTEXT.md`: short “context” notes per folder
+
+## Current limitations (intentional, for now)
+
+- No macOS system notifications yet (we use an in-app popup window for Stop/Snooze/Prayed)
+- City list is Bangladesh-only and currently includes only Dhaka
+- No Xcode project yet (SPM-only scaffold)
+
+## Planned features (next)
+
+- Optionally migrate reminders to macOS system notifications once this becomes a proper app bundle (Xcode project)
+- Standard escalation reminders (stop at next prayer / cutoff)
+- Run-at-login

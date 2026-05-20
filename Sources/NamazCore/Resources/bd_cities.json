@@ -1,0 +1,12 @@
+[
+  {
+    "id": "bd-dhaka",
+    "name": "Dhaka",
+    "division": "Dhaka Division",
+    "countryCode": "BD",
+    "latitude": 23.8103,
+    "longitude": 90.4125,
+    "timeZoneId": "Asia/Dhaka"
+  }
+]
+
