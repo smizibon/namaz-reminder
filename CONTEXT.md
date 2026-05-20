@@ -31,3 +31,13 @@ State:
 
 Build output:
 - Release binaries can be copied into `dist/` for convenient launching.
+
+Project guardrails (user-corrected pointers):
+- Manual fixed location: no CoreLocation permissions; city list is Bangladesh-only and currently Dhaka-focused.
+- Locked defaults: Dhaka (`Asia/Dhaka`), Muslim World League, Hanafi, Standard reminder style, snooze 10/20/30; adhan enabled by default.
+- Reminder UX: in-app popup (Stop/Snooze/Prayed) + optional adhan; avoid macOS notification center for now.
+- Sleep behavior: if Mac is sleeping, adhan should not play; on wake, rebuild schedule; screensaver/lock is OK.
+- Menu UI constraint: prayer list must stay exactly 5 compact lines; avoid multi-row SwiftUI layouts that can wrap/reflow.
+- Settings UX: avoid confusing controls (no “Reschedule” button); keep Settings window in front/on top when opened.
+- Repo hygiene: `dist/` binaries stay untracked; `.namaz-reminder/` is local runtime state and must remain ignored.
+- Engineering: before writing any new function, search the codebase and reuse/extend an existing function if possible (avoid duplicates).

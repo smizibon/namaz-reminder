@@ -44,39 +44,47 @@ Each prayer line is rendered as:
 
 ## How to run
 
-From the repo root:
+### Start the menu bar app (copy/paste)
 
-## Updating / rebuilding
-
-When new changes arrive (e.g., you pulled updates), you do not need to manually clean anything. Just run again and SwiftPM will rebuild what changed.
-
-```bash
-swift run --disable-sandbox NamazReminderMenuBar
-```
-
-If you prefer an explicit build step:
+1) Open the Terminal app
+2) Copy/paste this (it will download the repo and run the menu bar app):
 
 ```bash
-swift build --disable-sandbox -c debug
+git clone https://github.com/smizibon/namaz-reminder.git
+cd namaz-reminder
+swift build --disable-sandbox -c release
+mkdir -p dist/Resources/Audio
+cp .build/release/NamazReminderCLI dist/
+cp .build/release/NamazReminderMenuBar dist/
+cp Resources/Audio/adhan.mp3 dist/Resources/Audio/
+cp Resources/Audio/ATTRIBUTION.md dist/Resources/Audio/
+./dist/NamazReminderMenuBar
 ```
 
-### 1) CLI (quick verification)
+You should see a menu bar item named **Namaz** appear in the top bar. Click it to view prayer times and open **Settings**.
+
+To quit: click **Namaz** → **Quit**.
+
+### Updating / rebuilding
+
+When new changes arrive:
+
+```bash
+cd namaz-reminder
+git pull
+swift build --disable-sandbox -c release
+cp .build/release/NamazReminderCLI dist/
+cp .build/release/NamazReminderMenuBar dist/
+./dist/NamazReminderMenuBar
+```
+
+### CLI (optional, quick verification)
 
 ```bash
 swift run --disable-sandbox NamazReminderCLI
 ```
 
 This prints today’s prayer times for Dhaka and a preview of “Standard” reminder times.
-
-### 2) Menu bar app
-
-```bash
-swift run --disable-sandbox NamazReminderMenuBar
-```
-
-You should see a menu bar item named **Namaz**. Click it to view today’s prayer times.
-
-To quit: click the menu bar item → **Quit**.
 
 ### Popup + snooze verification
 
