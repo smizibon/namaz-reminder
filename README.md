@@ -21,6 +21,10 @@ Personal-use, privacy-first Namaz (Salah) reminder project for macOS. Everything
   - In-app timers schedule popups (Stop/Snooze/Prayed) and optional adhan playback
   - System notifications are not used yet in this SPM executable setup
 
+## How the alarm works
+
+At each prayer time, the app triggers an in-app popup immediately. If **Enable adhan sound** is ON, adhan starts playing at the same moment the popup appears. The popup message tells you what to do (for example: “Go and do prayer of Asr”), and you can either **Stop adhan** (stops sound right away), **Snooze** (10m / 20m / 30m, which re-triggers the same popup + optional adhan after the selected delay), or mark **Prayed** (dismisses the popup and stops any further reminders for that prayer). If your Mac is asleep when the trigger time happens, the app will not play adhan during sleep; once you wake the Mac, the schedule is rebuilt for the next upcoming prayer. If the Mac is only locked / on screensaver, the popup + adhan can still trigger.
+
 ## Requirements
 
 - macOS 13+ (MenuBarExtra is used for the menu bar app)
