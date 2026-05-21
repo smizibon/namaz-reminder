@@ -106,3 +106,13 @@ swift run --disable-sandbox NamazReminderCLI
   - `Sources/NamazCore` (core logic)
   - `Sources/NamazReminderMenuBar` (menu bar app)
   - `Sources/NamazReminderCLI` (CLI tool)
+
+## License
+
+This project is released under the MIT License (see `LICENSE`). You are free to use, copy, modify, and share it.
+
+Original goal of this repo:
+- A fully local, personal macOS reminder app to help the original author remember adhan/reminder times and stay motivated to pray (Namaz).
+
+Note about the bundled adhan audio:
+- The audio file in `Resources/Audio/` has its own attribution/license described in `Resources/Audio/ATTRIBUTION.md`.
