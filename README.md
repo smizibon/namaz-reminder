@@ -94,8 +94,15 @@ NAMAZ_REMINDER_TEST_UI=1 swift run --disable-sandbox NamazReminderMenuBar
 ```
 
 - Logs (for crash debugging):
+  - Disabled by default
+  - Enable with:
+
+```bash
+NAMAZ_REMINDER_LOG=1 swift run --disable-sandbox NamazReminderMenuBar
+```
+
   - Log file: `~/Library/Application Support/NamazReminder/app.log`
-  - The app writes basic lifecycle logs and logs around opening Settings.
+  - Includes basic lifecycle logs and logs around opening Settings.
 
 - Run without building `dist/` (fast dev loop):
 

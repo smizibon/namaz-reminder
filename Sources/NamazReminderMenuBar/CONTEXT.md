@@ -10,7 +10,7 @@ Current behavior:
 - Local scheduling uses in-process timers and shows an on-screen popup with Stop/Snooze/Prayed at prayer times
 - Offset adjustment uses ±5 minute buttons with a -120m..+120m range
 - Testing UI is hidden by default and can be enabled with `NAMAZ_REMINDER_TEST_UI=1`
-- App writes a local log file for debugging crashes (Settings open is logged)
+- App crash/debug logs are disabled by default and can be enabled with `NAMAZ_REMINDER_LOG=1` (Settings open is logged)
 
 Key files:
 - `NamazReminderMenuBarApp.swift`: MenuBarExtra entry + popover layout
@@ -23,7 +23,7 @@ Key files:
 - `AdhanAudioPlayer.swift`: AVAudioPlayer wrapper + adhan path resolution
 - `FeatureFlags.swift`: feature flags (currently: testing UI)
 - `AppLog.swift`: app log writer
-- `CrashCapture.swift`: writes uncaught exceptions to the log
+- `CrashCapture.swift`: writes uncaught exceptions to the log (only when logging is enabled)
 
 Next steps:
 - optionally migrate the reminder UI to system notifications once this becomes a proper app bundle (Xcode project)

@@ -25,7 +25,7 @@ Key files (where to look):
 - `Sources/NamazReminderMenuBar/PrayerAlertWindowController.swift`: popup (Stop/Snooze/Prayed)
 - `Sources/NamazReminderMenuBar/AdhanAudioPlayer.swift`: adhan playback + path resolution
 - `Sources/NamazReminderMenuBar/AppLog.swift`: local log file writer for debugging crashes
-- `Sources/NamazReminderMenuBar/CrashCapture.swift`: captures uncaught exceptions to the log
+- `Sources/NamazReminderMenuBar/CrashCapture.swift`: captures uncaught exceptions to the log (enabled by `NAMAZ_REMINDER_LOG=1`)
 
 Assets:
 - Resources/Audio: adhan audio file(s) + attribution (used for local dev playback)

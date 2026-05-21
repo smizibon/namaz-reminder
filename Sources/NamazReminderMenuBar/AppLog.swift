@@ -9,6 +9,7 @@ final class AppLog {
     private var cachedURL: URL?
 
     func start() {
+        if !FeatureFlags.loggingEnabled { return }
         do {
             let url = try store.settingsFileURL()
             cachedURL = url
@@ -20,6 +21,7 @@ final class AppLog {
     }
 
     func log(_ message: String) {
+        if !FeatureFlags.loggingEnabled { return }
         let line = "\(timestamp()) \(message)\n"
         guard let data = line.data(using: .utf8) else { return }
         do {
@@ -34,7 +36,8 @@ final class AppLog {
     }
 
     func logFilePath() -> String? {
-        try? logFileURL().path
+        if !FeatureFlags.loggingEnabled { return nil }
+        return try? logFileURL().path
     }
 
     private func logFileURL() throws -> URL {
