@@ -21,7 +21,7 @@ struct NamazReminderMenuBarApp: App {
                     ForEach(Prayer.allCases, id: \.self) { prayer in
                         PrayerStatusRow(
                             prayer: prayer,
-                            timeText: viewModel.prayerTimeText[prayer] ?? "-",
+                            timeText: viewModel.reminderTimeText[prayer] ?? "-",
                             progress: reminderCoordinator.todayProgress[prayer] ?? PrayerProgress(prayed: false, adhanPlayed: false, reminderCount: 0)
                         )
                         .font(.system(.body, design: .monospaced))

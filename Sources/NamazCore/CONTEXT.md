@@ -6,6 +6,7 @@ Offline core logic:
 - Standard reminder schedule planner (primary + escalations + snooze options)
 - Persisted settings model + normalization
 - Settings store (local JSON) with safe fallback directory resolution
+- Reminder offsets are clamped to -120m..+120m in settings normalization
 
 Key files:
 - `Defaults.swift`: locked defaults (Dhaka/MWL/Hanafi/Standard/snooze options)

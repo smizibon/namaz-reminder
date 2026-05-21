@@ -100,13 +100,49 @@ struct SettingsView: View {
 
                 GroupBox("Reminders") {
                     VStack(alignment: .leading, spacing: 10) {
-                        ForEach(Prayer.allCases, id: \.self) { prayer in
-                            Stepper(
-                                "\(prayer.rawValue.capitalized) offset: \(viewModel.settings.reminders.offsetsMinutes[prayer] ?? 0)m",
-                                value: offsetBinding(prayer: prayer),
-                                in: -60...60,
-                                step: 1
-                            )
+                        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
+                            GridRow {
+                                Text("Prayer")
+                                Text("Prayer time")
+                                Text("Offset")
+                                Text("Value")
+                                Text("Reminder time")
+                            }
+                            .font(.headline)
+
+                            ForEach(Prayer.allCases, id: \.self) { prayer in
+                                let offset = viewModel.settings.reminders.offsetsMinutes[prayer] ?? 0
+                                GridRow {
+                                    Text(prayer.rawValue.capitalized)
+                                        .frame(width: 70, alignment: .leading)
+
+                                    Text(viewModel.prayerTimeText[prayer] ?? "-")
+                                        .font(.system(.body, design: .monospaced))
+                                        .monospacedDigit()
+                                        .frame(width: 90, alignment: .leading)
+
+                                    HStack(spacing: 6) {
+                                        Button("−5") {
+                                            bumpOffset(prayer: prayer, delta: -5)
+                                        }
+                                        Button("+5") {
+                                            bumpOffset(prayer: prayer, delta: 5)
+                                        }
+                                    }
+                                    .controlSize(.small)
+                                    .frame(width: 70, alignment: .leading)
+
+                                    Text(String(format: "%+dm", offset))
+                                        .font(.system(.body, design: .monospaced))
+                                        .monospacedDigit()
+                                        .frame(width: 60, alignment: .trailing)
+
+                                    Text(viewModel.reminderTimeText[prayer] ?? "-")
+                                        .font(.system(.body, design: .monospaced))
+                                        .monospacedDigit()
+                                        .frame(width: 100, alignment: .leading)
+                                }
+                            }
                         }
 
                         Divider()
@@ -197,6 +233,12 @@ struct SettingsView: View {
                 }
             }
         )
+    }
+
+    private func bumpOffset(prayer: Prayer, delta: Int) {
+        let current = viewModel.settings.reminders.offsetsMinutes[prayer] ?? 0
+        let next = max(-120, min(120, current + delta))
+        offsetBinding(prayer: prayer).wrappedValue = next
     }
 
     private func escalationBinding(index: Int) -> Binding<Int> {

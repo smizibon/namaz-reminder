@@ -6,6 +6,7 @@ final class AppViewModel: ObservableObject {
     @Published private(set) var snapshotText: String = "Loading…"
     @Published private(set) var cityLine: String = ""
     @Published private(set) var prayerTimeText: [Prayer: String] = [:]
+    @Published private(set) var reminderTimeText: [Prayer: String] = [:]
     @Published private(set) var settings: AppSettings
     @Published var lastAudioError: String?
 
@@ -75,8 +76,18 @@ final class AppViewModel: ObservableObject {
                 }
             )
 
+            let reminderText: [Prayer: String] = Dictionary(
+                uniqueKeysWithValues: Prayer.allCases.map { p in
+                    guard let base = prayers.times[p] else { return (p, "-") }
+                    let offset = settings.reminders.offsetsMinutes[p] ?? 0
+                    let dt = base.addingTimeInterval(TimeInterval(offset * 60))
+                    return (p, formatter.string(from: dt))
+                }
+            )
+
             cityLine = "\(city.name) (\(tz.identifier))"
             prayerTimeText = timeText
+            reminderTimeText = reminderText
 
             let fajr = timeText[.fajr] ?? "-"
             let dhuhr = timeText[.dhuhr] ?? "-"
@@ -96,6 +107,7 @@ final class AppViewModel: ObservableObject {
             snapshotText = "Error: \(error)"
             cityLine = ""
             prayerTimeText = [:]
+            reminderTimeText = [:]
         }
     }
 

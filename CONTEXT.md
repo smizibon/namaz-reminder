@@ -10,6 +10,7 @@ Current build targets:
 Key files (where to look):
 - `Package.swift`: SwiftPM manifest
 - `README.md`: how to run + UX behavior
+- `scripts/make-app.sh`: creates `dist/NamazReminder.app` (click-to-run app bundle)
 - `Resources/Audio/adhan.mp3`: local adhan audio file (with `ATTRIBUTION.md`)
 - `Sources/NamazCore/AppSettings.swift`: settings model + defaults + schema normalization
 - `Sources/NamazCore/SettingsStore.swift`: load/save local JSON settings
@@ -31,6 +32,7 @@ State:
 
 Build output:
 - Release binaries can be copied into `dist/` for convenient launching.
+- A click-to-run `.app` bundle can be assembled locally at `dist/NamazReminder.app` (not committed).
 
 Project guardrails (user-corrected pointers):
 - Manual fixed location: no CoreLocation permissions; city list is Bangladesh-only and currently Dhaka-focused.
@@ -38,6 +40,7 @@ Project guardrails (user-corrected pointers):
 - Reminder UX: in-app popup (Stop/Snooze/Prayed) + optional adhan; avoid macOS notification center for now.
 - Sleep behavior: if Mac is sleeping, adhan should not play; on wake, rebuild schedule; screensaver/lock is OK.
 - Menu UI constraint: prayer list must stay exactly 5 compact lines; avoid multi-row SwiftUI layouts that can wrap/reflow.
+- Menu meaning: show reminder trigger time (prayer time + offset) in menu; keep actual prayer times in Settings for reference.
 - Settings UX: avoid confusing controls (no “Reschedule” button); keep Settings window in front/on top when opened.
 - Repo hygiene: `dist/` binaries stay untracked; `.namaz-reminder/` is local runtime state and must remain ignored.
 - Engineering: before writing any new function, search the codebase and reuse/extend an existing function if possible (avoid duplicates).

@@ -70,7 +70,7 @@ public extension AppSettings {
         var boundedOffsets: [Prayer: Int] = [:]
         for p in Prayer.allCases {
             let v = reminders.offsetsMinutes[p] ?? 0
-            boundedOffsets[p] = max(-60, min(60, v))
+            boundedOffsets[p] = max(-120, min(120, v))
         }
         reminders.offsetsMinutes = boundedOffsets
 
