@@ -9,6 +9,8 @@ Current behavior:
 - Settings persist to local JSON and affect the displayed prayer times
 - Local scheduling uses in-process timers and shows an on-screen popup with Stop/Snooze/Prayed at prayer times
 - Offset adjustment uses ±5 minute buttons with a -120m..+120m range
+- Testing UI is hidden by default and can be enabled with `NAMAZ_REMINDER_TEST_UI=1`
+- App writes a local log file for debugging crashes (Settings open is logged)
 
 Key files:
 - `NamazReminderMenuBarApp.swift`: MenuBarExtra entry + popover layout
@@ -19,6 +21,9 @@ Key files:
 - `LocalReminderCoordinator.swift`: timer scheduling, snooze, prayed tracking, reminder count, adhan-played tracking
 - `PrayerAlertWindowController.swift`: popup window shown at reminder time
 - `AdhanAudioPlayer.swift`: AVAudioPlayer wrapper + adhan path resolution
+- `FeatureFlags.swift`: feature flags (currently: testing UI)
+- `AppLog.swift`: app log writer
+- `CrashCapture.swift`: writes uncaught exceptions to the log
 
 Next steps:
 - optionally migrate the reminder UI to system notifications once this becomes a proper app bundle (Xcode project)

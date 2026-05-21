@@ -8,6 +8,7 @@ final class SettingsWindowController {
     private var window: NSWindow?
 
     func show(viewModel: AppViewModel) {
+        AppLog.shared.log("settings.show begin")
         let hostingView = NSHostingView(rootView: SettingsView(viewModel: viewModel))
 
         NSApp.activate(ignoringOtherApps: true)
@@ -33,5 +34,6 @@ final class SettingsWindowController {
         hostingView.autoresizingMask = [.width, .height]
         window.makeKeyAndOrderFront(nil)
         window.orderFrontRegardless()
+        AppLog.shared.log("settings.show end")
     }
 }

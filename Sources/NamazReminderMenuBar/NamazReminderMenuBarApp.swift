@@ -9,6 +9,9 @@ struct NamazReminderMenuBarApp: App {
     private let buildLabel = "zibon-v2"
 
     init() {
+        AppLog.shared.start()
+        CrashCapture.install()
+        AppLog.shared.log("app.start \(buildLabel)")
         Task { @MainActor in
             LocalReminderCoordinator.shared.start()
         }

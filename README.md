@@ -86,6 +86,17 @@ Example line:
 
 ## Developer notes (optional)
 
+- Feature flags:
+  - Enable testing UI (shows “Test popup in 10s” and the Settings “Testing” section):
+
+```bash
+NAMAZ_REMINDER_TEST_UI=1 swift run --disable-sandbox NamazReminderMenuBar
+```
+
+- Logs (for crash debugging):
+  - Log file: `~/Library/Application Support/NamazReminder/app.log`
+  - The app writes basic lifecycle logs and logs around opening Settings.
+
 - Run without building `dist/` (fast dev loop):
 
 ```bash

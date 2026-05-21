@@ -26,9 +26,11 @@ struct SettingsView: View {
 
                             HStack {
                                 Button("Test popup now") {
+                                    AppLog.shared.log("settings.test_popup_now")
                                     LocalReminderCoordinator.shared.testPopup(after: 0, prayer: testPrayer)
                                 }
                                 Button("Test popup in 10s") {
+                                    AppLog.shared.log("settings.test_popup_10s")
                                     LocalReminderCoordinator.shared.testPopup(after: 10, prayer: testPrayer)
                                 }
                             }
@@ -215,6 +217,12 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity, alignment: .topLeading)
         }
         .frame(minWidth: 560, minHeight: 600)
+        .onAppear {
+            AppLog.shared.log("settings.view appear")
+        }
+        .onDisappear {
+            AppLog.shared.log("settings.view disappear")
+        }
     }
 
     private func selectedCityBinding() -> Binding<String?> {

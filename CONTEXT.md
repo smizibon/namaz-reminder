@@ -11,6 +11,7 @@ Key files (where to look):
 - `Package.swift`: SwiftPM manifest
 - `README.md`: how to run + UX behavior
 - `scripts/make-app.sh`: creates `dist/NamazReminder.app` (click-to-run app bundle)
+- `scripts/CONTEXT.md`: packaging script notes
 - `Resources/Audio/adhan.mp3`: local adhan audio file (with `ATTRIBUTION.md`)
 - `Sources/NamazCore/AppSettings.swift`: settings model + defaults + schema normalization
 - `Sources/NamazCore/SettingsStore.swift`: load/save local JSON settings
@@ -23,6 +24,8 @@ Key files (where to look):
 - `Sources/NamazReminderMenuBar/LocalReminderCoordinator.swift`: timer scheduling, snooze, prayed/adhan/reminder tracking
 - `Sources/NamazReminderMenuBar/PrayerAlertWindowController.swift`: popup (Stop/Snooze/Prayed)
 - `Sources/NamazReminderMenuBar/AdhanAudioPlayer.swift`: adhan playback + path resolution
+- `Sources/NamazReminderMenuBar/AppLog.swift`: local log file writer for debugging crashes
+- `Sources/NamazReminderMenuBar/CrashCapture.swift`: captures uncaught exceptions to the log
 
 Assets:
 - Resources/Audio: adhan audio file(s) + attribution (used for local dev playback)
