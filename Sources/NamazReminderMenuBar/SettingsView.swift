@@ -57,8 +57,27 @@ struct SettingsView: View {
 
                         if let cityStore {
                             let results = cityStore.search(cityQuery)
-                            List(results, id: \.id, selection: selectedCityBinding()) { city in
-                                Text("\(city.name) • \(city.division)")
+                            ScrollView {
+                                LazyVStack(alignment: .leading, spacing: 6) {
+                                    ForEach(results, id: \.id) { city in
+                                        Button {
+                                            viewModel.updateSettings { s in
+                                                s.selectedCityId = city.id
+                                            }
+                                        } label: {
+                                            HStack(spacing: 8) {
+                                                Text("\(city.name) • \(city.division)")
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                if viewModel.settings.selectedCityId == city.id {
+                                                    Image(systemName: "checkmark")
+                                                }
+                                            }
+                                            .contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                                .padding(.vertical, 4)
                             }
                             .frame(height: 160)
                         } else {
@@ -102,6 +121,9 @@ struct SettingsView: View {
 
                 GroupBox("Reminders") {
                     VStack(alignment: .leading, spacing: 10) {
+                        Text("Reminder time is what the menu shows and when the popup/adhan triggers. It is calculated as: Prayer time + Offset.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                         Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                             GridRow {
                                 Text("Prayer")
@@ -149,6 +171,9 @@ struct SettingsView: View {
 
                         Divider()
 
+                        Text("Escalations are follow-up reminders after the first reminder if you did not mark Prayed. Example: +10m, +20m, +35m after the reminder time.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                         Stepper("Escalation #1: \(viewModel.settings.reminders.escalationMinutes[safe: 0] ?? 10)m", value: escalationBinding(index: 0), in: 1...180)
                         Stepper("Escalation #2: \(viewModel.settings.reminders.escalationMinutes[safe: 1] ?? 20)m", value: escalationBinding(index: 1), in: 1...180)
                         Stepper("Escalation #3: \(viewModel.settings.reminders.escalationMinutes[safe: 2] ?? 35)m", value: escalationBinding(index: 2), in: 1...180)
