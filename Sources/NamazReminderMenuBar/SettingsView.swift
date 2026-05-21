@@ -15,39 +15,41 @@ struct SettingsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
-                GroupBox("Testing") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Picker("Prayer", selection: $testPrayer) {
-                            ForEach(Prayer.allCases, id: \.self) { p in
-                                Text(p.rawValue.capitalized).tag(p)
+                if FeatureFlags.testingUIEnabled {
+                    GroupBox("Testing") {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Picker("Prayer", selection: $testPrayer) {
+                                ForEach(Prayer.allCases, id: \.self) { p in
+                                    Text(p.rawValue.capitalized).tag(p)
+                                }
                             }
-                        }
 
-                        HStack {
-                            Button("Test popup now") {
-                                LocalReminderCoordinator.shared.testPopup(after: 0, prayer: testPrayer)
+                            HStack {
+                                Button("Test popup now") {
+                                    LocalReminderCoordinator.shared.testPopup(after: 0, prayer: testPrayer)
+                                }
+                                Button("Test popup in 10s") {
+                                    LocalReminderCoordinator.shared.testPopup(after: 10, prayer: testPrayer)
+                                }
                             }
-                            Button("Test popup in 10s") {
-                                LocalReminderCoordinator.shared.testPopup(after: 10, prayer: testPrayer)
-                            }
-                        }
 
-                        HStack {
-                            Button("Play adhan") {
-                                viewModel.playAdhan()
+                            HStack {
+                                Button("Play adhan") {
+                                    viewModel.playAdhan()
+                                }
+                                Button("Stop adhan") {
+                                    viewModel.stopAdhan()
+                                }
                             }
-                            Button("Stop adhan") {
-                                viewModel.stopAdhan()
-                            }
-                        }
 
-                        HStack {
-                            Button("Mark prayed") {
-                                LocalReminderCoordinator.shared.markPrayed(prayer: testPrayer)
+                            HStack {
+                                Button("Mark prayed") {
+                                    LocalReminderCoordinator.shared.markPrayed(prayer: testPrayer)
+                                }
                             }
                         }
+                        .padding(.top, 4)
                     }
-                    .padding(.top, 4)
                 }
                 GroupBox("Location") {
                     VStack(alignment: .leading, spacing: 10) {

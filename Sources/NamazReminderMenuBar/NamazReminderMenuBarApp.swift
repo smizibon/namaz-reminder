@@ -39,8 +39,10 @@ struct NamazReminderMenuBarApp: App {
                 if let err = viewModel.lastAudioError {
                     Text(err)
                 }
-                Button("Test popup in 10s") {
-                    LocalReminderCoordinator.shared.testPopup(after: 10, prayer: .fajr)
+                if FeatureFlags.testingUIEnabled {
+                    Button("Test popup in 10s") {
+                        LocalReminderCoordinator.shared.testPopup(after: 10, prayer: .fajr)
+                    }
                 }
                 Button("Refresh") {
                     viewModel.reload()
